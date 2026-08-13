@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAA JAYANTI STORE - Indian grocery store in Mango, Jamshedpur.">
+  <title>MAA JAYANTI STORE | माँ जयन्ती स्टोर</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <span class="brand-icon">🛒</span>
+        <span>
+          <strong>MAA JAYANTI STORE</strong>
+          <small>माँ जयन्ती स्टोर</small>
+        </span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="rating">★★★★★ <span>5.0 Google rating • 4 reviews</span></div>
+          <h1>Your everyday groceries,<br><span>right around the corner.</span></h1>
+          <p>MAA JAYANTI STORE is your local Indian grocery store in Kharia Basti, Sankosai, Mango, Jamshedpur.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#products">Shop Groceries</a>
+            <a class="btn secondary" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">📍 Get Directions</a>
+            <a class="btn whatsapp" href="https://wa.me/917858803317?text=Hello%20MAA%20JAYANTI%20STORE%2C%20I%20want%20to%20know%20about%20your%20groceries." target="_blank" rel="noopener">💬 WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="store-emoji">🏪</div>
+          <h2>MAA JAYANTI STORE</h2>
+          <p>Indian Grocery Store</p>
+          <div class="hero-address">Kharia Basti, Sankosai Cross Road No. 4,<br>Shankoshai, Mango, Jamshedpur, Jharkhand 831012</div>
+          <a href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SHOP BY CATEGORY</p>
+            <h2>Everything for your daily needs</h2>
+          </div>
+        </div>
+        <div class="category-grid">
+          <button class="category" onclick="filterCategory('Staples')"><span>🌾</span><b>Rice, Atta & Staples</b><small>Daily essentials</small></button>
+          <button class="category" onclick="filterCategory('Pulses')"><span>🫘</span><b>Dal & Pulses</b><small>Kitchen basics</small></button>
+          <button class="category" onclick="filterCategory('Oil & Spices')"><span>🫙</span><b>Oil & Spices</b><small>Cooking essentials</small></button>
+          <button class="category" onclick="filterCategory('Snacks')"><span>🍪</span><b>Biscuits & Snacks</b><small>Tea-time favourites</small></button>
+          <button class="category" onclick="filterCategory('Beverages')"><span>🥤</span><b>Beverages</b><small>Drinks & more</small></button>
+          <button class="category" onclick="filterCategory('Household')"><span>🧹</span><b>Household</b><small>Home essentials</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-heading products-heading">
+          <div>
+            <p class="eyebrow">OUR PRODUCTS</p>
+            <h2>Popular grocery items</h2>
+          </div>
+          <div class="search-wrap">
+            <input id="search" type="search" placeholder="Search groceries..." oninput="renderProducts()">
+            <select id="categorySelect" onchange="renderProducts()">
+              <option value="All">All categories</option>
+              <option value="Staples">Staples</option>
+              <option value="Pulses">Pulses</option>
+              <option value="Oil & Spices">Oil & Spices</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Household">Household</option>
+            </select>
+          </div>
+        </div>
+        <p class="demo-note">Demo catalogue: product names and prices below are examples and can be replaced with your actual store inventory.</p>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="offer-section">
+      <div class="container offer">
+        <div>
+          <p class="eyebrow">LOCAL • SIMPLE • CONVENIENT</p>
+          <h2>Need groceries without the hassle?</h2>
+          <p>Browse the catalogue, add items to your cart, and prepare your order list.</p>
+        </div>
+        <button class="btn light" onclick="openCart()">View My Cart →</button>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">ABOUT THE STORE</p>
+          <h2>MAA JAYANTI STORE</h2>
+          <p>Located in Kharia Basti near Sankosai Cross Road No. 4, MAA JAYANTI STORE serves the everyday grocery needs of the local Mango, Jamshedpur community.</p>
+          <div class="facts">
+            <div><strong>5.0 ★</strong><span>Google rating</span></div>
+            <div><strong>Indian Grocery</strong><span>Store category</span></div>
+            <div><strong>831012</strong><span>PIN code</span></div>
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-placeholder">📍<br><strong>Find us in Mango</strong><small>Kharia Basti • Sankosai</small></div>
+          <a class="btn primary full" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">Open Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-card">
+        <div>
+          <p class="eyebrow">VISIT US</p>
+          <h2>Come by the store</h2>
+          <p>Kharia Basti, Sankosai Cross Road No. 4,<br>Shankoshai, Mango, Jamshedpur, Jharkhand 831012</p>
+          <p class="service-area"><strong>Service area:</strong> Jamshedpur, Jharkhand, India</p>
+        </div>
+        <div class="hours-box">
+          <h3>Opening Hours</h3>
+          <div class="hours-row"><span>Monday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <div class="hours-row"><span>Tuesday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <div class="hours-row"><span>Wednesday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <div class="hours-row"><span>Thursday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <div class="hours-row"><span>Friday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <div class="hours-row"><span>Saturday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <div class="hours-row"><span>Sunday</span><strong>6:00 AM – 11:00 PM</strong></div>
+          <a class="btn primary full" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">📍 Get Directions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MAA JAYANTI STORE</strong><br><span>माँ जयन्ती स्टोर</span></div>
+      <div>Kharia Basti, Mango, Jamshedpur • 831012</div>
+      <div>© <span id="year"></span> MAA JAYANTI STORE</div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
+    <aside class="cart-panel" onclick="event.stopPropagation()">
+      <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button onclick="closeCart()">✕</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-bottom">
+        <div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+        <button class="btn primary full" onclick="prepareOrder()">Prepare Order</button>
+        <p class="small-note">This demo prepares an order summary. WhatsApp checkout can be connected after your WhatsApp number is added.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
