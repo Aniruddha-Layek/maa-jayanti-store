@@ -3,171 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MAA JAYANTI STORE - Indian grocery store in Mango, Jamshedpur.">
+  <meta name="description" content="MAA JAYANTI STORE - Daily groceries in Mango, Jamshedpur.">
   <title>MAA JAYANTI STORE | माँ जयन्ती स्टोर</title>
+  <link rel="preconnect" href="https://images.pexels.com">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#home">
-        <span class="brand-icon">🛒</span>
-        <span>
-          <strong>MAA JAYANTI STORE</strong>
-          <small>माँ जयन्ती स्टोर</small>
-        </span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="mobile-menu" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
+      <a href="#home" class="logo">
+        <span class="logo-mark">🛒</span>
+        <span><b>MAA JAYANTI</b><small>STORE • माँ जयन्ती स्टोर</small></span>
       </a>
-      <nav>
-        <a href="#home">Home</a>
+      <nav class="desktop-nav">
+        <a class="active" href="#home">Home</a>
         <a href="#categories">Categories</a>
-        <a href="#products">Shop</a>
-        <a href="#about">About</a>
+        <a href="#shop">Shop</a>
+        <a href="#offers">Offers</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" onclick="focusSearch()" aria-label="Search">⌕</button>
+        <button class="cart-pill" onclick="openCart()">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home" onclick="toggleMobileMenu()">Home</a>
+      <a href="#categories" onclick="toggleMobileMenu()">Categories</a>
+      <a href="#shop" onclick="toggleMobileMenu()">Shop</a>
+      <a href="#offers" onclick="toggleMobileMenu()">Offers</a>
+      <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
     </div>
   </header>
 
-  <main id="home">
-    <section class="hero">
+  <main>
+<div class="catalogue-note" role="note">
+  <strong>Store catalogue:</strong> Product images are matched to the listed brand/pack size where available.
+  Prices should be confirmed with MAA JAYANTI STORE before placing an order.
+</div>
+
+    <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="rating">★★★★★ <span>5.0 Google rating • 4 reviews</span></div>
-          <h1>Your everyday groceries,<br><span>right around the corner.</span></h1>
-          <p>MAA JAYANTI STORE is your local Indian grocery store in Kharia Basti, Sankosai, Mango, Jamshedpur.</p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#products">Shop Groceries</a>
-            <a class="btn secondary" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">📍 Get Directions</a>
-            <a class="btn whatsapp" href="https://wa.me/917858803317?text=Hello%20MAA%20JAYANTI%20STORE%2C%20I%20want%20to%20know%20about%20your%20groceries." target="_blank" rel="noopener">💬 WhatsApp Us</a>
+          <div class="trust-row"><span class="stars">★★★★★</span><span>5.0 on Google</span><i>•</i><span>4 reviews</span></div>
+          <span class="mini-badge">LOCAL GROCERY STORE • MANGO, JAMSHEDPUR</span>
+          <h1>Daily groceries.<br><em>Simple shopping.</em></h1>
+          <p>Everyday food, biscuits, dairy, snacks, cold drinks and cooking essentials — focused on affordable daily-use items.</p>
+          <div class="hero-buttons">
+            <a class="btn primary" href="#shop">Start Shopping <span>→</span></a>
+            <a class="btn whatsapp" href="https://wa.me/917858803317?text=Hello%20MAA%20JAYANTI%20STORE%2C%20I%20want%20to%20know%20about%20your%20products." target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+          <div class="quick-points">
+            <span>✓ Local store</span><span>✓ ₹1–₹100 everyday range</span><span>✓ WhatsApp ordering</span>
           </div>
         </div>
-        <div class="hero-card">
-          <div class="store-emoji">🏪</div>
-          <h2>MAA JAYANTI STORE</h2>
-          <p>Indian Grocery Store</p>
-          <div class="hero-address">Kharia Basti, Sankosai Cross Road No. 4,<br>Shankoshai, Mango, Jamshedpur, Jharkhand 831012</div>
-          <a href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">Open in Google Maps →</a>
+        <div class="hero-visual">
+          <div class="hero-card hero-card-main">
+            <div class="hero-card-top"><span>Fresh picks</span><strong>🛍️</strong></div>
+            <div class="hero-image" style="background-image:url('https://c.pxhere.com/photos/36/eb/store_shelves_retail_shop_market_goods_food_merchandise-1387801.jpg!d')"></div>
+            <div class="hero-card-bottom"><b>Everything you need</b><span>Daily food • packaged items • drinks</span></div>
+          </div>
+          <div class="floating-card rating-card"><strong>5.0 ★</strong><span>Google rating</span></div>
+          <div class="floating-card open-card"><span class="dot"></span><div><b>Open daily</b><small>6:00 AM – 11:00 PM</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-strip">
+      <div class="container">
+        <div class="big-search">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="Search rice, dal, biscuits, cold drinks, toffee..." oninput="renderProducts()">
+          <select id="categorySelect" onchange="renderProducts()">
+            <option value="All">All categories</option>
+            <option value="Rice">Rice</option>
+            <option value="Dal & Pulses">Dal & Pulses</option>
+            <option value="Staples">Staples</option>
+            <option value="Biscuits">Biscuits</option>
+            <option value="Packaged Food">Packaged Food</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Cold Drinks">Cold Drinks</option>
+            <option value="Packaged Drinks">Packaged Drinks</option>
+            <option value="Toffees & Chocolates">Toffees & Chocolates</option>
+            <option value="Dahi">Dahi</option>
+            <option value="Milk">Milk</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Chips & Snacks">Chips & Snacks</option>
+            <option value="Cooking Oil">Cooking Oil</option>
+            <option value="Fresh Vegetables">Fresh Vegetables</option>
+            <option value="Grocery Essentials">Grocery Essentials</option>
+            <option value="Beverages">Tea & Coffee</option>
+            <option value="Household">Household</option>
+            <option value="Personal Care">Personal Care</option>
+          </select>
         </div>
       </div>
     </section>
 
     <section class="section" id="categories">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">SHOP BY CATEGORY</p>
-            <h2>Everything for your daily needs</h2>
-          </div>
+        <div class="section-title">
+          <div><span class="eyebrow">SHOP BY CATEGORY</span><h2>What are you looking for?</h2></div>
+          <a href="#shop" class="view-all">View all →</a>
         </div>
         <div class="category-grid">
-          <button class="category" onclick="filterCategory('Staples')"><span>🌾</span><b>Rice, Atta & Staples</b><small>Daily essentials</small></button>
-          <button class="category" onclick="filterCategory('Pulses')"><span>🫘</span><b>Dal & Pulses</b><small>Kitchen basics</small></button>
-          <button class="category" onclick="filterCategory('Oil & Spices')"><span>🫙</span><b>Oil & Spices</b><small>Cooking essentials</small></button>
-          <button class="category" onclick="filterCategory('Snacks')"><span>🍪</span><b>Biscuits & Snacks</b><small>Tea-time favourites</small></button>
-          <button class="category" onclick="filterCategory('Beverages')"><span>🥤</span><b>Beverages</b><small>Drinks & more</small></button>
-          <button class="category" onclick="filterCategory('Household')"><span>🧹</span><b>Household</b><small>Home essentials</small></button>
+          <button class="category-card" onclick="filterCategory('Rice')"><img src="https://images.pexels.com/photos/1311771/pexels-photo-1311771.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Rice"><span><b>Rice</b><small>3 everyday varieties</small></span></button>
+          <button class="category-card" onclick="filterCategory('Dal & Pulses')"><img src="https://images.pexels.com/photos/6086414/pexels-photo-6086414.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Dal and pulses"><span><b>Dal & Pulses</b><small>Masoor, Moong & Arhar</small></span></button>
+          <button class="category-card" onclick="filterCategory('Biscuits')"><img src="https://images.pexels.com/photos/9114001/pexels-photo-9114001.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Biscuits"><span><b>Biscuits</b><small>₹5 – ₹50 range</small></span></button>
+          <button class="category-card" onclick="filterCategory('Packaged Food')"><img src="https://images.pexels.com/photos/9170370/pexels-photo-9170370.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Packaged food"><span><b>Packaged Food</b><small>Everyday items</small></span></button>
+          <button class="category-card" onclick="filterCategory('Cold Drinks')"><img src="https://image.cdn.shpy.in/359659/CocaColaOriginalTaste-200ml-1716286198776.webp?format=webp&width=600" alt="Cold drinks"><span><b>Cold Drinks</b><small>200 ml – 2.25 L</small></span></button>
+          <button class="category-card" onclick="filterCategory('Toffees & Chocolates')"><img src="https://images.pexels.com/photos/918327/pexels-photo-918327.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Toffees and chocolates"><span><b>Toffees</b><small>From ₹1</small></span></button>
+          <button class="category-card" onclick="filterCategory('Household')"><img src="https://images.pexels.com/photos/5217896/pexels-photo-5217896.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Household products"><span><b>Household</b><small>Daily essentials</small></span></button>
         </div>
       </div>
     </section>
 
-    <section class="section products-section" id="products">
+    <section class="offer-banner" id="offers">
+      <div class="container offer-inner">
+        <div class="offer-copy"><span class="offer-tag">🔥 TODAY'S SECTION</span><h2>Deals & everyday essentials</h2><p>Browse the catalogue and add what you need to your cart.</p></div>
+        <a href="#shop" class="btn dark">Explore products →</a>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
       <div class="container">
-        <div class="section-heading products-heading">
-          <div>
-            <p class="eyebrow">OUR PRODUCTS</p>
-            <h2>Popular grocery items</h2>
-          </div>
-          <div class="search-wrap">
-            <input id="search" type="search" placeholder="Search groceries..." oninput="renderProducts()">
-            <select id="categorySelect" onchange="renderProducts()">
-              <option value="All">All categories</option>
-              <option value="Staples">Staples</option>
-              <option value="Pulses">Pulses</option>
-              <option value="Oil & Spices">Oil & Spices</option>
-              <option value="Snacks">Snacks</option>
-              <option value="Beverages">Beverages</option>
-              <option value="Household">Household</option>
-            </select>
-          </div>
+        <div class="section-title shop-title">
+          <div><span class="eyebrow">POPULAR PRODUCTS</span><h2>Pick what you need</h2><p class="demo-label">Everyday grocery items available at MAA JAYANTI STORE. Prices shown are store-listed prices.</p></div>
+          <div class="sort-wrap"><label for="sortSelect">Sort</label><select id="sortSelect" onchange="renderProducts()"><option value="default">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
         </div>
-        <p class="demo-note">Demo catalogue: product names and prices below are examples and can be replaced with your actual store inventory.</p>
         <div class="product-grid" id="productGrid"></div>
       </div>
     </section>
 
-    <section class="offer-section">
-      <div class="container offer">
-        <div>
-          <p class="eyebrow">LOCAL • SIMPLE • CONVENIENT</p>
-          <h2>Need groceries without the hassle?</h2>
-          <p>Browse the catalogue, add items to your cart, and prepare your order list.</p>
+    <section class="how-section">
+      <div class="container">
+        <div class="center-title"><span class="eyebrow">HOW IT WORKS</span><h2>Shopping without the complicated checkout</h2></div>
+        <div class="steps">
+          <div class="step"><span class="step-no">01</span><div class="step-icon">🛒</div><h3>Choose groceries</h3><p>Browse products and add the items you want.</p></div>
+          <div class="step"><span class="step-no">02</span><div class="step-icon">🧾</div><h3>Check your cart</h3><p>Review quantities and your estimated total.</p></div>
+          <div class="step"><span class="step-no">03</span><div class="step-icon">💬</div><h3>Send on WhatsApp</h3><p>Your order list opens in WhatsApp for confirmation.</p></div>
         </div>
-        <button class="btn light" onclick="openCart()">View My Cart →</button>
       </div>
     </section>
 
-    <section class="section about" id="about">
-      <div class="container about-grid">
-        <div>
-          <p class="eyebrow">ABOUT THE STORE</p>
-          <h2>MAA JAYANTI STORE</h2>
-          <p>Located in Kharia Basti near Sankosai Cross Road No. 4, MAA JAYANTI STORE serves the everyday grocery needs of the local Mango, Jamshedpur community.</p>
-          <div class="facts">
-            <div><strong>5.0 ★</strong><span>Google rating</span></div>
-            <div><strong>Indian Grocery</strong><span>Store category</span></div>
-            <div><strong>831012</strong><span>PIN code</span></div>
+    <section class="section info-section" id="contact">
+      <div class="container info-grid">
+        <div class="store-info">
+          <span class="eyebrow">MAA JAYANTI STORE</span>
+          <h2>Your local grocery stop in Mango.</h2>
+          <p>Kharia Basti, Sankosai Cross Road No. 4,<br>Shankoshai, Mango, Jamshedpur, Jharkhand 831012</p>
+          <div class="info-buttons">
+            <a class="btn primary" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">📍 Get Directions</a>
+            <a class="btn outline-whatsapp" href="https://wa.me/917858803317?text=Hello%20MAA%20JAYANTI%20STORE." target="_blank" rel="noopener">💬 WhatsApp</a>
           </div>
         </div>
-        <div class="map-card">
-          <div class="map-placeholder">📍<br><strong>Find us in Mango</strong><small>Kharia Basti • Sankosai</small></div>
-          <a class="btn primary full" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">Open Google Maps</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="container contact-card">
-        <div>
-          <p class="eyebrow">VISIT US</p>
-          <h2>Come by the store</h2>
-          <p>Kharia Basti, Sankosai Cross Road No. 4,<br>Shankoshai, Mango, Jamshedpur, Jharkhand 831012</p>
-          <p class="service-area"><strong>Service area:</strong> Jamshedpur, Jharkhand, India</p>
-        </div>
-        <div class="hours-box">
-          <h3>Opening Hours</h3>
-          <div class="hours-row"><span>Monday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <div class="hours-row"><span>Tuesday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <div class="hours-row"><span>Wednesday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <div class="hours-row"><span>Thursday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <div class="hours-row"><span>Friday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <div class="hours-row"><span>Saturday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <div class="hours-row"><span>Sunday</span><strong>6:00 AM – 11:00 PM</strong></div>
-          <a class="btn primary full" href="https://maps.app.goo.gl/ngUayi4meKEtjeAn7" target="_blank" rel="noopener">📍 Get Directions</a>
+        <div class="hours-card">
+          <div class="hours-head"><span>🕐</span><div><b>Opening hours</b><small>Open every day</small></div></div>
+          <div class="hours-row"><span>Monday</span><b>6:00 AM – 11:00 PM</b></div>
+          <div class="hours-row"><span>Tuesday</span><b>6:00 AM – 11:00 PM</b></div>
+          <div class="hours-row"><span>Wednesday</span><b>6:00 AM – 11:00 PM</b></div>
+          <div class="hours-row"><span>Thursday</span><b>6:00 AM – 11:00 PM</b></div>
+          <div class="hours-row"><span>Friday</span><b>6:00 AM – 11:00 PM</b></div>
+          <div class="hours-row"><span>Saturday</span><b>6:00 AM – 11:00 PM</b></div>
+          <div class="hours-row"><span>Sunday</span><b>6:00 AM – 11:00 PM</b></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div><strong>MAA JAYANTI STORE</strong><br><span>माँ जयन्ती स्टोर</span></div>
-      <div>Kharia Basti, Mango, Jamshedpur • 831012</div>
-      <div>© <span id="year"></span> MAA JAYANTI STORE</div>
+    <div class="container footer-top">
+      <div class="footer-brand"><span class="logo-mark">🛒</span><div><b>MAA JAYANTI STORE</b><small>माँ जयन्ती स्टोर</small></div></div>
+      <div class="footer-links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#contact">Contact</a></div>
     </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> MAA JAYANTI STORE • Jamshedpur</span><span>Product images supplied/selected for this demo • Verify image rights and actual stock before publishing</span></div>
   </footer>
+
+  <nav class="bottom-nav">
+    <a href="#home">⌂<span>Home</span></a><a href="#categories">▦<span>Categories</span></a><a href="#shop">⌕<span>Shop</span></a><button onclick="openCart()">🛒<span>Cart</span><b id="bottomCart">0</b></button><a href="#contact">☰<span>More</span></a>
+  </nav>
+
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" id="closeCheckout" type="button" aria-label="Close">×</button>
+      <div class="checkout-header">
+        <span class="checkout-kicker">ORDER DETAILS</span>
+        <h2 id="checkoutTitle">Confirm your order</h2>
+        <p>Enter your details so MAA JAYANTI STORE can contact you and arrange delivery.</p>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-grid">
+          <label>Full name *
+            <input name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+          </label>
+          <label>Mobile number *
+            <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" required>
+          </label>
+        </div>
+        <label>House / Flat / Shop No. *
+          <input name="house" type="text" placeholder="House, flat or shop number" required>
+        </label>
+        <label>Area / Locality *
+          <input name="area" type="text" placeholder="Area / locality" required>
+        </label>
+        <div class="form-grid">
+          <label>City *
+            <input name="city" type="text" value="Jamshedpur" required>
+          </label>
+          <label>PIN code *
+            <input name="pin" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" required>
+          </label>
+        </div>
+        <label>Landmark <span>(optional)</span>
+          <input name="landmark" type="text" placeholder="Nearby landmark">
+        </label>
+        <label>Order note <span>(optional)</span>
+          <textarea name="note" rows="2" placeholder="Any special instruction?"></textarea>
+        </label>
+        <div class="checkout-summary">
+          <div><span>Total items</span><strong id="checkoutItemCount">0</strong></div>
+          <div><span>Estimated total</span><strong id="checkoutTotal">₹0</strong></div>
+        </div>
+        <button class="confirm-order-btn" type="submit">Confirm Order on WhatsApp →</button>
+        <p class="checkout-small">No online payment is taken. Final availability and price are confirmed by the store.</p>
+      </form>
+    </div>
+  </div>
 
   <div class="cart-overlay" id="cartOverlay" onclick="closeCart(event)">
     <aside class="cart-panel" onclick="event.stopPropagation()">
-      <div class="cart-header">
-        <h2>Your Cart</h2>
-        <button onclick="closeCart()">✕</button>
-      </div>
-      <div id="cartItems" class="cart-items"></div>
-      <div class="cart-bottom">
-        <div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
-        <button class="btn primary full" onclick="prepareOrder()">Prepare Order</button>
-        <p class="small-note">This demo prepares an order summary. WhatsApp checkout can be connected after your WhatsApp number is added.</p>
-      </div>
+      <div class="cart-head"><div><span class="eyebrow">YOUR ORDER</span><h2>Shopping Cart</h2></div><button onclick="closeCart()">✕</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer"><div class="total"><span>Estimated total</span><strong id="cartTotal">₹0</strong></div><button class="proceed-checkout-btn full" id="proceedToCheckout" type="button" onclick="openCheckout()">Enter Details &amp; Confirm Order →</button><p>Final price and availability will be confirmed by the store.</p></div>
     </aside>
   </div>
 
