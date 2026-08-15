@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+<rect width="700" height="700" fill="#fffdf7"/>
+<ellipse cx="350" cy="635" rx="165" ry="25" fill="#e8e1d2"/>
+<rect x="292" y="85" width="116" height="48" rx="10" fill="#1e6b3a"/>
+<path d="M270 130h160l24 80v365q0 60-62 60H308q-62 0-62-60V210z" fill="#f1d85b"/>
+<path d="M265 320h170v175H265z" fill="#f8fff4"/>
+<text x="350" y="370" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="#167244">REFINED</text>
+<text x="350" y="412" text-anchor="middle" font-family="Arial" font-size="34" font-weight="700" fill="#167244">COOKING OIL</text>
+<text x="350" y="455" text-anchor="middle" font-family="Arial" font-size="22" fill="#555">1 Litre</text>
+</svg>
